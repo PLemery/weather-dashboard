@@ -57,59 +57,39 @@ export function SearchBar({ onCitySelect }: SearchBarProps) {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* Search input with glass effect */}
       <div
         className={[
-          'relative flex items-center gap-2',
-          'rounded-xl border transition-all duration-200',
-          'bg-slate-900/60 backdrop-blur-md',
-          isFocused
-            ? 'border-cyan-400/60 shadow-[0_0_0_1px_rgba(34,211,238,0.15),0_4px_24px_rgba(34,211,238,0.08)]'
-            : 'border-slate-700/50 shadow-[0_2px_12px_rgba(0,0,0,0.3)]',
+          'relative flex items-center gap-2 h-11 rounded-full bg-white transition-shadow duration-200',
+          isFocused ? 'shadow-[0_0_0_3px_rgba(255,255,255,0.35)]' : '',
         ].join(' ')}
       >
-        {/* Search icon */}
-        <div className={[
-          'pl-3.5 transition-colors duration-200',
-          isFocused ? 'text-cyan-400' : 'text-slate-500',
-        ].join(' ')}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-        </div>
+        <svg
+          className="ml-4 shrink-0 text-ink-2"
+          width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7.5" />
+          <line x1="21" y1="21" x2="16.4" y2="16.4" />
+        </svg>
 
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsFocused(true)}
-          placeholder="Search city…"
+          placeholder="Search city or town"
           aria-label="Search for a city"
-          className={[
-            'flex-1 py-3 pr-4 bg-transparent outline-none',
-            'text-sm text-slate-100 placeholder-slate-500',
-            'font-mono tracking-wide',
-          ].join(' ')}
+          className="flex-1 min-w-0 h-full pr-4 bg-transparent text-[16px] text-ink placeholder:text-ink-2 outline-none focus-visible:outline-none"
         />
 
-        {/* Clear button */}
         {query && (
           <button
             onClick={() => { setQuery(''); setResults([]) }}
-            className="pr-3.5 text-slate-500 hover:text-slate-300 transition-colors duration-150"
+            className="mr-2 w-8 h-8 rounded-full flex items-center justify-center text-ink-2 hover:bg-ground hover:text-ink transition-colors duration-150"
             aria-label="Clear search"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -117,43 +97,27 @@ export function SearchBar({ onCitySelect }: SearchBarProps) {
         )}
       </div>
 
-      {/* Dropdown results */}
       {showDropdown && (
-        <ul
-          className={[
-            'absolute top-full left-0 right-0 mt-1.5 z-50',
-            'rounded-xl border border-slate-700/50',
-            'bg-slate-900/95 backdrop-blur-xl',
-            'shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]',
-            'overflow-hidden',
-          ].join(' ')}
-        >
-          {dedupedResults.map((r, index) => (
+        <ul className="absolute top-full left-0 right-0 mt-2 z-50 rounded-xl bg-white border border-line shadow-pop overflow-hidden py-1">
+          {dedupedResults.map((r) => (
             <li key={`${r.latitude}-${r.longitude}`}>
               <button
                 onClick={() => handleSelect(r)}
-                className={[
-                  'w-full flex items-center justify-between px-4 py-3',
-                  'text-left transition-all duration-150',
-                  'hover:bg-slate-800/70 group',
-                  index !== dedupedResults.length - 1 ? 'border-b border-slate-800/60' : '',
-                ].join(' ')}
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-ground focus-visible:bg-ground transition-colors duration-150"
               >
-                <div className="flex items-center gap-2.5">
-                  <svg
-                    width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                    className="text-slate-500 group-hover:text-cyan-400 transition-colors duration-150 shrink-0"
-                  >
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                    <circle cx="12" cy="9" r="2.5"/>
-                  </svg>
-                  <span className="text-sm text-slate-200 font-mono tracking-wide group-hover:text-white transition-colors duration-150">
-                    {r.name}{r.admin1 ? `, ${r.admin1}` : ''}
+                <svg
+                  width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                  className="text-accent shrink-0" aria-hidden="true"
+                >
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-ink truncate">{r.name}</span>
+                  <span className="block text-sm text-ink-2 truncate">
+                    {[r.admin1, r.country].filter(Boolean).join(', ')}
                   </span>
-                </div>
-                <span className="text-xs text-slate-500 font-mono group-hover:text-slate-400 transition-colors duration-150 ml-2 shrink-0">
-                  {r.country}
                 </span>
               </button>
             </li>

@@ -1,6 +1,7 @@
 import {
-  AreaChart,
+  ComposedChart,
   Area,
+  Bar,
   XAxis,
   YAxis,
   Tooltip,
@@ -10,101 +11,116 @@ import {
 import type { HourlyChartProps } from '../types/weather'
 import { celsiusToFahrenheit } from '../utils/weatherHelpers'
 
+// Recharts takes raw colour values, so mirror the tokens from tailwind.config.js here
+const C = {
+  accent: '#1d5fd1',
+  rain: '#1f6fd6',
+  ink: '#0f1b2d',
+  ink2: '#4a5a70',
+  line: '#dbe3ee',
+  lineSoft: '#e6ecf3',
+  steel: '#b7c4d6',
+}
+const SKY = C.accent
+const RAIN = C.rain
+const TICK = { fill: C.ink2, fontSize: 12, fontFamily: 'Barlow, system-ui, sans-serif' }
+
 export function HourlyChart({ hours, unit }: HourlyChartProps) {
-  const data = hours.map((h) => ({
-    hour: new Date(h.time).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true }),
+  const data = hours.map((h, i) => ({
+    hour: i === 0 ? 'Now' : new Date(h.time).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true }),
     temp: unit === 'F' ? celsiusToFahrenheit(h.temperature) : Math.round(h.temperature),
     precip: h.precipitation,
   }))
 
+  const hasRain = data.some((d) => d.precip > 0)
+
+  // Even-step y ticks (2° for narrow ranges, 5° otherwise)
+  const temps = data.map((d) => d.temp)
+  const lo = temps.length ? Math.min(...temps) : 0
+  const hi = temps.length ? Math.max(...temps) : 10
+  const step = hi - lo > 12 ? 5 : 2
+  const yMin = Math.floor((lo - 1) / step) * step
+  const yMax = Math.ceil((hi + 1) / step) * step
+  const ticks = Array.from({ length: (yMax - yMin) / step + 1 }, (_, i) => yMin + i * step)
+
   return (
-    <div
-      className={[
-        'relative overflow-hidden rounded-2xl border border-slate-700/40',
-        'bg-gradient-to-br from-slate-900/80 via-slate-800/60 to-slate-900/80',
-        'backdrop-blur-xl',
-        'shadow-[0_8px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
-        'p-4',
-      ].join(' ')}
-    >
-      {/* Top highlight line */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
-
-      {/* Section label */}
-      <p className="text-[10px] font-mono tracking-widest uppercase text-slate-500 mb-3 px-1">
-        Hourly Temperature
-      </p>
-
-      <ResponsiveContainer width="100%" height={200}>
-        <AreaChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
+    <div className="flex-1 flex flex-col px-2 pb-3">
+      {/* Absolute inner box: the chart fills whatever height the row gives it without feeding back into layout */}
+      <div className="relative h-[230px] lg:h-auto lg:flex-1 lg:min-h-[260px]">
+      <div className="absolute inset-0">
+      <ResponsiveContainer width="100%" height="100%">
+        <ComposedChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
           <defs>
-            <linearGradient id="tempGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#22d3ee" stopOpacity={0} />
+            <linearGradient id="tempFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={SKY} stopOpacity={0.18} />
+              <stop offset="100%" stopColor={SKY} stopOpacity={0} />
             </linearGradient>
           </defs>
 
-          <CartesianGrid
-            strokeDasharray="3 3"
-            stroke="rgba(148,163,184,0.08)"
-            vertical={false}
-          />
+          <CartesianGrid stroke={C.lineSoft} vertical={false} />
 
-          <XAxis
-            dataKey="hour"
-            tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
-            tickLine={false}
-            axisLine={false}
-            interval={3}
-          />
+          <XAxis dataKey="hour" tick={TICK} tickLine={false} axisLine={{ stroke: C.line }} interval={3} />
 
           <YAxis
-            tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
+            yAxisId="t"
+            tick={TICK}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) => `${v}°`}
+            domain={[yMin, yMax]}
+            ticks={ticks}
+            interval={0}
           />
+          <YAxis yAxisId="p" orientation="right" hide domain={[0, (max: number) => Math.max(max * 3, 3)]} />
 
           <Tooltip
             contentStyle={{
-              backgroundColor: 'rgba(15,23,42,0.92)',
-              border: '1px solid rgba(51,65,85,0.6)',
+              backgroundColor: '#fff',
+              border: `1px solid ${C.line}`,
               borderRadius: '10px',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+              boxShadow: '0 8px 24px -6px rgba(15,27,45,0.18)',
               padding: '8px 12px',
+              fontFamily: 'Barlow, system-ui, sans-serif',
             }}
-            labelStyle={{
-              color: '#94a3b8',
-              fontSize: '10px',
-              fontFamily: 'monospace',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              marginBottom: '4px',
-            }}
-            itemStyle={{
-              color: '#e2e8f0',
-              fontSize: '12px',
-              fontFamily: 'monospace',
-            }}
+            labelStyle={{ color: C.ink, fontWeight: 700, marginBottom: 2 }}
+            itemStyle={{ color: C.ink2, fontSize: 14, padding: 0 }}
             formatter={(val, name) => [
-              val,
-              name === 'temp' ? `Temp (°${unit})` : 'Precip (mm)',
+              name === 'temp' ? `${val}°${unit}` : `${val} mm`,
+              name === 'temp' ? 'Temperature' : 'Precipitation',
             ]}
-            cursor={{ stroke: 'rgba(34,211,238,0.2)', strokeWidth: 1 }}
+            cursor={{ stroke: C.steel, strokeWidth: 1 }}
           />
 
+          {hasRain && <Bar yAxisId="p" dataKey="precip" fill={RAIN} fillOpacity={0.35} radius={[3, 3, 0, 0]} barSize={8} isAnimationActive={false} />}
           <Area
+            yAxisId="t"
             type="monotone"
             dataKey="temp"
-            stroke="#22d3ee"
-            strokeWidth={1.5}
-            fill="url(#tempGradient)"
+            stroke={SKY}
+            strokeWidth={2.5}
+            fill="url(#tempFill)"
             dot={false}
-            activeDot={{ r: 4, fill: '#22d3ee', strokeWidth: 0 }}
+            isAnimationActive={false}
+            activeDot={{ r: 5, fill: SKY, stroke: '#fff', strokeWidth: 2 }}
           />
-        </AreaChart>
+        </ComposedChart>
       </ResponsiveContainer>
+      </div>
+      </div>
+      <p className="px-3 mt-1 flex items-center gap-4 text-sm text-ink-2">
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-4 h-[3px] rounded-full" style={{ backgroundColor: SKY }} aria-hidden="true" />
+          Temperature
+        </span>
+        {hasRain ? (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block w-2 h-3 rounded-sm opacity-40" style={{ backgroundColor: RAIN }} aria-hidden="true" />
+            Precipitation (mm)
+          </span>
+        ) : (
+          <span>No rain expected</span>
+        )}
+      </p>
     </div>
   )
 }

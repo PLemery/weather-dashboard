@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T23:54:20+00:00",
+  "title": "Design System: Weather Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Station Navy",
+        "canonical": "#0b1f45",
+        "oklch": "oklch(24.8% 0.076 261.7)",
+        "tonalRamp": [
+          "#040b19",
+          "#0f2349",
+          "#2e4265",
+          "#506281",
+          "#73839f",
+          "#99a6bd",
+          "#c0cadb",
+          "#ebeff4"
+        ]
+      },
+      "navy-2": {
+        "role": "primary",
+        "displayName": "Deep Navy Fallback",
+        "canonical": "#16306a",
+        "oklch": "oklch(32.6% 0.107 263.5)",
+        "tonalRamp": [
+          "#030a1d",
+          "#0a2054",
+          "#253f77",
+          "#476093",
+          "#6b82af",
+          "#92a5cc",
+          "#bacae9",
+          "#e9effa"
+        ]
+      },
+      "sky-clear": {
+        "role": "primary",
+        "displayName": "Clear-Sky Blue",
+        "canonical": "#1d5fd1",
+        "oklch": "oklch(51.5% 0.188 260.8)",
+        "tonalRamp": [
+          "#010922",
+          "#001a65",
+          "#013995",
+          "#1859c7",
+          "#437ee6",
+          "#6fa4ff",
+          "#9bcaff",
+          "#dcf0ff"
+        ]
+      },
+      "sky-cloud": {
+        "role": "secondary",
+        "displayName": "Cloud Sky",
+        "canonical": "#3b5a86",
+        "oklch": "oklch(46.4% 0.081 257.2)",
+        "tonalRamp": [
+          "#050b16",
+          "#0f2543",
+          "#284268",
+          "#44628d",
+          "#6884ab",
+          "#8ea7ca",
+          "#b6cbe9",
+          "#e7effb"
+        ]
+      },
+      "sky-fog": {
+        "role": "secondary",
+        "displayName": "Fog Sky",
+        "canonical": "#56677c",
+        "oklch": "oklch(50.8% 0.039 253.9)",
+        "tonalRamp": [
+          "#080b10",
+          "#1b2633",
+          "#364354",
+          "#526377",
+          "#748497",
+          "#98a7b8",
+          "#becada",
+          "#eaeff5"
+        ]
+      },
+      "sky-rain": {
+        "role": "secondary",
+        "displayName": "Rain Sky",
+        "canonical": "#1c3a6e",
+        "oklch": "oklch(35.6% 0.097 260.6)",
+        "tonalRamp": [
+          "#030b1b",
+          "#09224f",
+          "#234074",
+          "#466190",
+          "#6a83ad",
+          "#90a6ca",
+          "#b8cae8",
+          "#e8effa"
+        ]
+      },
+      "sky-snow": {
+        "role": "secondary",
+        "displayName": "Snow Sky",
+        "canonical": "#4c6d98",
+        "oklch": "oklch(52.8% 0.078 255.4)",
+        "tonalRamp": [
+          "#050b15",
+          "#11253f",
+          "#294364",
+          "#44638b",
+          "#6584ad",
+          "#8ca7cc",
+          "#b3cbeb",
+          "#e5effd"
+        ]
+      },
+      "sky-storm": {
+        "role": "secondary",
+        "displayName": "Storm Sky",
+        "canonical": "#2b2160",
+        "oklch": "oklch(30.0% 0.107 285.2)",
+        "tonalRamp": [
+          "#0a071d",
+          "#231854",
+          "#3e3873",
+          "#5d5a8f",
+          "#7e7dac",
+          "#a1a1c8",
+          "#c6c6e5",
+          "#ededf9"
+        ]
+      },
+      "rain": {
+        "role": "secondary",
+        "displayName": "Rain Blue",
+        "canonical": "#1f6fd6",
+        "oklch": "oklch(55.3% 0.175 257.1)",
+        "tonalRamp": [
+          "#010a1f",
+          "#001f5d",
+          "#003e8b",
+          "#125ebb",
+          "#3981e3",
+          "#68a6fd",
+          "#96ccff",
+          "#daf0ff"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#eef2f7",
+        "oklch": "oklch(96.0% 0.008 253.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#808285",
+          "#a2a5a9",
+          "#c6c9ce",
+          "#edeff1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f1b2d",
+        "oklch": "oklch(22.1% 0.039 258.3)",
+        "tonalRamp": [
+          "#070b13",
+          "#1a2537",
+          "#374354",
+          "#586271",
+          "#7a8390",
+          "#9ea6b0",
+          "#c4cad2",
+          "#edeef1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#4a5a70",
+        "oklch": "oklch(46.3% 0.041 256.4)",
+        "tonalRamp": [
+          "#080b11",
+          "#1b2635",
+          "#354356",
+          "#536278",
+          "#758497",
+          "#99a6b8",
+          "#bfcad9",
+          "#eaeff5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dbe3ee",
+        "oklch": "oklch(91.3% 0.017 256.3)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232527",
+          "#404246",
+          "#5e6167",
+          "#7e8389",
+          "#a0a6ae",
+          "#c3cad4",
+          "#ebeff4"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#e6ecf3",
+        "oklch": "oklch(94.1% 0.011 252.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#404244",
+          "#5f6164",
+          "#7f8387",
+          "#a1a5aa",
+          "#c5cad0",
+          "#eceff2"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#b7c4d6",
+        "oklch": "oklch(81.6% 0.029 256.5)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3d424a",
+          "#5a626c",
+          "#7a8390",
+          "#9ba6b6",
+          "#becadc",
+          "#e9eff7"
+        ]
+      },
+      "uv-low": {
+        "role": "tertiary",
+        "displayName": "UV Low",
+        "canonical": "#2f9e44",
+        "oklch": "oklch(61.7% 0.162 146.4)",
+        "tonalRamp": [
+          "#010f03",
+          "#003000",
+          "#005213",
+          "#13752a",
+          "#2d9b42",
+          "#62bd6d",
+          "#92df99",
+          "#d9f8db"
+        ]
+      },
+      "uv-moderate": {
+        "role": "tertiary",
+        "displayName": "UV Moderate",
+        "canonical": "#d9a400",
+        "oklch": "oklch(74.8% 0.153 85.2)",
+        "tonalRamp": [
+          "#100a01",
+          "#352100",
+          "#583d00",
+          "#7d5b00",
+          "#a57b00",
+          "#cf9c00",
+          "#f2c252",
+          "#ffecc2"
+        ]
+      },
+      "uv-high": {
+        "role": "tertiary",
+        "displayName": "UV High",
+        "canonical": "#e8590c",
+        "oklch": "oklch(64.4% 0.192 41.7)",
+        "tonalRamp": [
+          "#1a0400",
+          "#4d0200",
+          "#791c00",
+          "#a73600",
+          "#d85001",
+          "#fd7942",
+          "#ffa578",
+          "#ffe1ce"
+        ]
+      },
+      "uv-very-high": {
+        "role": "tertiary",
+        "displayName": "UV Very High",
+        "canonical": "#d6336c",
+        "oklch": "oklch(58.8% 0.201 5.2)",
+        "tonalRamp": [
+          "#1c0208",
+          "#51001c",
+          "#7e0036",
+          "#ad1d53",
+          "#db3d72",
+          "#fa7096",
+          "#ff9fbc",
+          "#ffdee9"
+        ]
+      },
+      "uv-extreme": {
+        "role": "tertiary",
+        "displayName": "UV Extreme",
+        "canonical": "#7048e8",
+        "oklch": "oklch(54.2% 0.227 287.8)",
+        "tonalRamp": [
+          "#0b0424",
+          "#29006b",
+          "#441d9c",
+          "#623bd1",
+          "#8163f6",
+          "#a18eff",
+          "#c4b8ff",
+          "#ebe9ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Current temperature only, on the sky band. 6.5rem under 640px. Never 700."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "City name on the sky band (1.5rem mobile); condition line uses 600 at 1.5rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Module headings and daily highs; wordmark at 1.25rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Labels, condition names, search input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chip regions, unit toggle, rain chance, legends."
+      }
+    },
+    "shadows": [
+      {
+        "name": "module",
+        "value": "0 1px 2px rgba(15,27,45,0.06), 0 6px 16px -4px rgba(15,27,45,0.08)",
+        "purpose": "White modules on the Cool Paper ground, with a 1px Hairline border."
+      },
+      {
+        "name": "pop",
+        "value": "0 12px 32px -8px rgba(11,31,69,0.35)",
+        "purpose": "White cards over the sky band and the search dropdown."
+      },
+      {
+        "name": "search-halo",
+        "value": "0 0 0 3px rgba(255,255,255,0.35)",
+        "purpose": "Focused search field on the navy bar."
+      }
+    ],
+    "focus": [
+      {
+        "name": "ring",
+        "value": "outline: 2px solid #1d5fd1; outline-offset: 2px",
+        "purpose": "Global :focus-visible on light surfaces."
+      },
+      {
+        "name": "ring-on-dark",
+        "value": "outline-color: #ffffff",
+        "purpose": "Inside .on-dark regions (navy bar, sky band)."
+      },
+      {
+        "name": "selection",
+        "value": "background: #0b1f45; color: #ffffff",
+        "purpose": "Text selection."
+      },
+      {
+        "name": "caret",
+        "value": "caret-color: #1d5fd1",
+        "purpose": "Text caret."
+      },
+      {
+        "name": "scrollbar",
+        "value": "scrollbar-width: thin; scrollbar-color: #b7c4d6 transparent",
+        "purpose": "All scroll containers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sky band color cross-fade and UV meter width, both 700ms."
+      },
+      {
+        "name": "duration-quick",
+        "value": "150ms",
+        "purpose": "Hover color changes on chips, icon buttons, list rows."
+      },
+      {
+        "name": "duration-control",
+        "value": "200ms",
+        "purpose": "Unit toggle fill and search halo."
+      },
+      {
+        "name": "duration-sky",
+        "value": "700ms",
+        "purpose": "Sky band background and UV meter."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms; animation-duration: 0.01ms",
+        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "layout": {
+      "container": "1152px",
+      "rightColumn": "340px"
+    }
+  },
+  "components": [
+    {
+      "name": "Module Card",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "White forecast module on the Cool Paper ground: bold title, hairline-divided rows.",
+      "html": "<section class=\"ds-module\"><h2 class=\"ds-module-title\">7-Day Forecast</h2><div class=\"ds-module-row\"><span>Humidity</span><b>84%</b></div><div class=\"ds-module-row\"><span>Wind</span><b>4 mph</b></div></section>",
+      "css": ".ds-module { font-family: Barlow, system-ui, sans-serif; background: #ffffff; color: #0f1b2d; border: 1px solid #dbe3ee; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,27,45,0.06), 0 6px 16px -4px rgba(15,27,45,0.08); overflow: hidden; width: 320px; } .ds-module-title { margin: 0; padding: 16px 20px 8px; font-size: 18px; font-weight: 700; } .ds-module-row { display: flex; justify-content: space-between; padding: 12px 20px; border-top: 1px solid #dbe3ee; color: #4a5a70; font-variant-numeric: tabular-nums; } .ds-module-row:first-of-type { border-top: 0; } .ds-module-row b { color: #0f1b2d; font-weight: 600; }"
+    },
+    {
+      "name": "City Chip",
+      "kind": "chip",
+      "refersTo": "chip-city",
+      "description": "Saved-city pill in the navy bar; active is solid white, inactive translucent.",
+      "html": "<div class=\"ds-chipbar\"><span class=\"ds-chip ds-chip-active\"><b>Seattle</b><small>Washington</small><button class=\"ds-chip-x\" aria-label=\"Remove Seattle\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\"><path d=\"M1 1l8 8M9 1L1 9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></button></span><span class=\"ds-chip\"><b>Denver</b><small>Colorado</small><button class=\"ds-chip-x\" aria-label=\"Remove Denver\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\"><path d=\"M1 1l8 8M9 1L1 9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></button></span></div>",
+      "css": ".ds-chipbar { font-family: Barlow, system-ui, sans-serif; display: flex; gap: 8px; background: #0b1f45; padding: 12px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 4px 0 16px; border-radius: 9999px; background: rgba(255,255,255,0.10); color: #fff; transition: background-color 150ms; cursor: pointer; } .ds-chip:hover { background: rgba(255,255,255,0.20); } .ds-chip b { font-weight: 600; } .ds-chip small { font-size: 14px; color: rgba(255,255,255,0.70); } .ds-chip-active, .ds-chip-active:hover { background: #fff; color: #0b1f45; } .ds-chip-active small { color: #4a5a70; } .ds-chip-x { width: 28px; height: 28px; border: 0; border-radius: 9999px; background: transparent; color: rgba(255,255,255,0.60); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-chip-x:hover { background: rgba(255,255,255,0.20); color: #fff; } .ds-chip-active .ds-chip-x { color: #4a5a70; } .ds-chip-active .ds-chip-x:hover { background: #eef2f7; color: #0f1b2d; } .ds-chip-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "White pill search on the navy bar with a translucent white focus halo.",
+      "html": "<div class=\"ds-searchwrap\"><label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7.5\"/><line x1=\"21\" y1=\"21\" x2=\"16.4\" y2=\"16.4\"/></svg><input placeholder=\"Search city or town\" aria-label=\"Search for a city\"></label></div>",
+      "css": ".ds-searchwrap { background: #0b1f45; padding: 16px; width: 360px; } .ds-search { font-family: Barlow, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; height: 44px; border-radius: 9999px; background: #fff; color: #4a5a70; padding-left: 16px; transition: box-shadow 200ms; } .ds-search:focus-within { box-shadow: 0 0 0 3px rgba(255,255,255,0.35); } .ds-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none; font: inherit; font-size: 16px; color: #0f1b2d; padding-right: 16px; } .ds-search input::placeholder { color: #4a5a70; }"
+    },
+    {
+      "name": "Unit Toggle",
+      "kind": "button",
+      "refersTo": "button-on-sky",
+      "description": "Translucent pill on the sky band that fills white on hover.",
+      "html": "<div class=\"ds-sky-swatch\"><button class=\"ds-btn-sky\">Show °C</button></div>",
+      "css": ".ds-sky-swatch { background: #3b5a86; padding: 20px; } .ds-btn-sky { font-family: Barlow, system-ui, sans-serif; height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms, color 200ms; } .ds-btn-sky:hover { background: #fff; color: #0b1f45; } .ds-btn-sky:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Shell Bar",
+      "kind": "nav",
+      "refersTo": "navy",
+      "description": "Navy station bar: wordmark left, search right, saved cities below.",
+      "html": "<header class=\"ds-shell\"><div class=\"ds-shell-mark\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M7 18h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 7 18z\"/><path d=\"M15 3v2M20 5l-1.4 1.4M22 10h-2\"/></svg>Weather Dashboard</div><div class=\"ds-shell-search\">Search city or town</div></header>",
+      "css": ".ds-shell { font-family: Barlow, system-ui, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #0b1f45; color: #fff; padding: 12px 24px; width: 640px; } .ds-shell-mark { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; } .ds-shell-search { flex: 0 1 280px; height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 9999px; background: #fff; color: #4a5a70; }"
+    },
+    {
+      "name": "Sky Band Readout",
+      "kind": "custom",
+      "refersTo": "sky-cloud",
+      "description": "Condition-colored band with the 8rem tabular temperature, white glyph, and condition.",
+      "html": "<section class=\"ds-sky\"><h2 class=\"ds-sky-city\">Seattle</h2><p class=\"ds-sky-meta\">Washington, United States · As of 3:30 PM</p><div class=\"ds-sky-now\"><span class=\"ds-sky-temp\">47</span><span class=\"ds-sky-unit\">°F</span><svg class=\"ds-sky-glyph\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M6.5 19h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 6.5 19z\"/></svg></div><p class=\"ds-sky-cond\">Overcast</p><p class=\"ds-sky-meta\">Day 48° · Night 41°</p></section>",
+      "css": ".ds-sky { font-family: Barlow, system-ui, sans-serif; background: #3b5a86; color: #fff; padding: 32px; width: 560px; transition: background-color 700ms cubic-bezier(0.16,1,0.3,1); } .ds-sky-city { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.25; } .ds-sky-meta { margin: 4px 0 0; font-size: 15px; color: rgba(255,255,255,0.95); font-variant-numeric: tabular-nums; } .ds-sky-now { display: flex; align-items: flex-start; gap: 4px; margin-top: 16px; } .ds-sky-temp { font-size: 128px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.85; font-variant-numeric: tabular-nums; } .ds-sky-unit { font-size: 36px; font-weight: 600; margin-top: 8px; } .ds-sky-glyph { width: 144px; height: 144px; margin-left: 36px; } .ds-sky-cond { margin: 12px 0 0; font-size: 24px; font-weight: 600; }"
+    },
+    {
+      "name": "Forecast Row",
+      "kind": "custom",
+      "refersTo": "forecast-row",
+      "description": "Daily list row: day, glyph and condition, rain chance (Rain Blue at 30%+), high and low.",
+      "html": "<div class=\"ds-fc\"><div class=\"ds-fc-row\"><b>Sun</b><span class=\"ds-fc-cond\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M6.5 16h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 6.5 16z\"/><path d=\"M9 19l-1 2M13 19l-1 2\"/></svg>Rain</span><span class=\"ds-fc-pop ds-fc-wet\">68%</span><span class=\"ds-fc-t\"><b>49°</b><span>42°</span></span></div><div class=\"ds-fc-row\"><b>Fri</b><span class=\"ds-fc-cond\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M6.5 17h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 6.5 17z\"/></svg>Overcast</span><span class=\"ds-fc-pop\">7%</span><span class=\"ds-fc-t\"><b>46°</b><span>39°</span></span></div></div>",
+      "css": ".ds-fc { font-family: Barlow, system-ui, sans-serif; background: #fff; color: #0f1b2d; width: 380px; border: 1px solid #dbe3ee; border-radius: 12px; overflow: hidden; } .ds-fc-row { display: grid; grid-template-columns: 4.5rem 1fr 4.5rem 6rem; align-items: center; gap: 12px; padding: 12px 20px; font-variant-numeric: tabular-nums; } .ds-fc-row + .ds-fc-row { border-top: 1px solid #dbe3ee; } .ds-fc-row > b { font-weight: 600; } .ds-fc-cond { display: flex; align-items: center; gap: 8px; color: #4a5a70; } .ds-fc-cond svg { color: #1d5fd1; flex-shrink: 0; } .ds-fc-pop { text-align: right; font-size: 14px; color: #4a5a70; } .ds-fc-wet { color: #1f6fd6; font-weight: 600; } .ds-fc-t { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; } .ds-fc-t b { font-size: 18px; font-weight: 700; } .ds-fc-t span { color: #4a5a70; }"
+    },
+    {
+      "name": "UV Meter",
+      "kind": "custom",
+      "refersTo": "uv-moderate",
+      "description": "Pill meter in Today's Details; fill takes the WHO UV band color.",
+      "html": "<div class=\"ds-uv\"><div class=\"ds-uv-head\"><span>UV index</span><b>4 of 11 <small>Moderate</small></b></div><div class=\"ds-uv-track\" role=\"meter\" aria-valuenow=\"4\" aria-valuemin=\"0\" aria-valuemax=\"11\" aria-label=\"UV index 4\"><div class=\"ds-uv-fill\"></div></div></div>",
+      "css": ".ds-uv { font-family: Barlow, system-ui, sans-serif; width: 300px; padding: 12px 20px; background: #fff; color: #4a5a70; } .ds-uv-head { display: flex; justify-content: space-between; } .ds-uv-head b { color: #0f1b2d; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-uv-head small { font-size: 16px; font-weight: 400; color: #4a5a70; margin-left: 6px; } .ds-uv-track { margin-top: 10px; height: 6px; border-radius: 9999px; background: #e6ecf3; overflow: hidden; } .ds-uv-fill { height: 100%; width: 36%; border-radius: 9999px; background: #d9a400; transition: width 700ms cubic-bezier(0.16,1,0.3,1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Morning Broadcast",
+    "overview": "The page reads like a television weather segment boiled down to one screen: a deep navy station bar, then a full-bleed band of sky whose color is the current condition, then a calm feed of white modules carrying the forecast. The sky band is the only loud thing. Its color is data (a WMO-code lookup), not decoration, and it cross-fades when the city or weather changes. Everything below it is quiet, bright, and legible at a glance.\n\nDensity is moderate and list-like. Modules are white cards on a cool gray ground, rows are divided by hairlines, and the hero temperature is set enormous in white over the sky. Type is a single self-hosted grotesque, Barlow, with weight doing the hierarchy work. The redesign deliberately replaced a dark-glass neon look; dark glass, neon cyan, glow blobs, and monospace micro-labels are rejected outright.",
+    "keyCharacteristics": [
+      "Navy shell bar, condition-colored sky band, cool gray ground with white modules: three tiers, top to bottom.",
+      "The sky color is chosen by the weather, one solid color per condition family, cross-faded over 700ms.",
+      "One typeface (Barlow 400/500/600/700), tabular figures wherever numbers sit in rows.",
+      "Soft, low shadows; 12px card corners; pills for everything you tap in the header and on the sky.",
+      "Blue is the only chromatic color outside the sky band and the UV meter."
+    ],
+    "rules": [
+      {
+        "name": "The Sky Is Data Rule",
+        "body": "The sky band's color comes only from the current weather code through the condition lookup. Never pick a sky color for mood, never use a gradient there, and never apply a condition color anywhere but the band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rain Means Rain Rule",
+        "body": "Rain Blue marks precipitation and nothing else. Interactive and generic data accents use Clear-Sky Blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale Stays on the Meter Rule",
+        "body": "The UV colors appear only on the UV meter. The rest of the page stays blue, navy, and neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Ladder Rule",
+        "body": "Hierarchy comes from weight within one family: 700 for headings and highs, 600 for readouts and names, 400 for supporting text. Do not add a second face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any number that sits in a row or updates in place (temperatures, percentages, wind, hi/lo) uses tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift Over Color Rule",
+        "body": "A white card on the gray ground takes Module and a hairline border. A white card over the sky or floating over content takes Pop and drops the border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do derive the sky band color from the weather code through the condition lookup, as a solid color that cross-fades (700ms, cubic-bezier(0.16, 1, 0.3, 1)).",
+      "Do set white modules on Cool Paper with the Module shadow and a 1px Hairline border; use Pop for white cards over color.",
+      "Do use tabular figures for every temperature, percentage, and speed.",
+      "Do keep tappable header and sky controls as pills, and switch the focus ring to white inside dark regions.",
+      "Do honor reduced motion: transitions and animations collapse to near-instant.",
+      "Do show only data the API returns; a state with no data says so in plain words (\"No rain expected\")."
+    ],
+    "donts": [
+      "Don't use dark glass, backdrop blur panels, neon cyan, or glow blobs; the redesign replaced exactly that look.",
+      "Don't use monospace micro-labels, eyebrows, or kicker text above headings; module titles are plain 700 headings.",
+      "Don't use Rain Blue for anything but precipitation, or the UV colors anywhere but the UV meter.",
+      "Don't put a gradient on the sky band or the shell bar; the only gradient is the chart's area wash.",
+      "Don't set the Display temperature in 700; it clots at 8rem.",
+      "Don't borrow the reference broadcaster's name, logo, or marks; the design language is the only thing taken."
+    ]
+  }
+}

@@ -56,11 +56,14 @@ export interface CurrentWeatherProps {
   data: CurrentWeather
   unit: 'C' | 'F'
   onToggleUnit: () => void
+  city?: City            // shown as the location heading when provided
+  today?: ForecastDay    // supplies today's day/night temps when provided
 }
 
 export interface ForecastCardProps {
   day: ForecastDay
   unit: 'C' | 'F'
+  label?: string         // overrides the weekday, e.g. "Today"
 }
 
 export interface HourlyChartProps {

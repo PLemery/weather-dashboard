@@ -38,10 +38,15 @@ function mapResponse(data: any): WeatherData {
     precipitationProbability: data.daily.precipitation_probability_max[i],
   }))
 
-  const hourly: HourlyPoint[] = data.hourly.time.slice(0, 24).map((time: string, i: number) => ({
+  // Next 24 hours starting at the current hour (API times share the location's
+  // local clock, so compare the "YYYY-MM-DDTHH" prefix). Clamp so we always get 24.
+  const times: string[] = data.hourly.time
+  const nowIdx = times.findIndex((t) => t.slice(0, 13) === String(current.time).slice(0, 13))
+  const start = Math.max(0, Math.min(nowIdx < 0 ? 0 : nowIdx, times.length - 24))
+  const hourly: HourlyPoint[] = times.slice(start, start + 24).map((time: string, j: number) => ({
     time,
-    temperature: data.hourly.temperature_2m[i],
-    precipitation: data.hourly.precipitation[i],
+    temperature: data.hourly.temperature_2m[start + j],
+    precipitation: data.hourly.precipitation[start + j],
   }))
 
   return { current, forecast, hourly }

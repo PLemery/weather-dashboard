@@ -6,3 +6,5 @@ dist/
 docs/
 weather-dashboard/tests/
 .claude/
+.gitnexus
+.playwright-mcp/

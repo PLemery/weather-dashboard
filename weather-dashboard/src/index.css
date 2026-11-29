@@ -2,18 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@layer base {
+  html {
+    background: theme('colors.ground');
+    color: theme('colors.ink.DEFAULT');
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-sans;
+    caret-color: theme('colors.accent');
+  }
+  ::selection {
+    background: theme('colors.navy.DEFAULT');
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 2px;
+  }
+  /* Focus inside the navy bar and the sky band needs a light ring */
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.steel') transparent;
+  }
 }
-@keyframes pulse-rain {
-  0%, 100% { opacity: 1; transform: translateY(0); }
-  50% { opacity: 0.6; transform: translateY(3px); }
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
-@keyframes sway {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
-.animate-spin-slow { animation: spin-slow 8s linear infinite; }
-.animate-pulse-rain { animation: pulse-rain 1.2s ease-in-out infinite; }
-.animate-sway { animation: sway 2s ease-in-out infinite; }
