@@ -12,7 +12,7 @@ A full-stack weather dashboard built with Next.js and TypeScript. Search for any
 - **City search** with live results — shows city, state, and country
 - **Save multiple cities** and switch between them instantly
 - **Favorites sync across devices** — each browser gets a sync code; enter it on another device to load the same list
-- **Cached forecasts** — a Node route handler serves repeat requests from memory (92.8% of upstream calls saved in load testing)
+- **Cached forecasts** — a Node route handler serves repeat requests from memory and merges simultaneous requests into one upstream call (95% of upstream calls saved in load testing)
 - **Current conditions** — temperature, humidity, wind speed, and UV index
 - **7-day forecast** with high/low temps and weather icons
 - **Hourly temperature chart** for the next 24 hours
@@ -35,7 +35,7 @@ A full-stack weather dashboard built with Next.js and TypeScript. Search for any
 
 | Route | What it does |
 |---|---|
-| `GET /api/forecast?lat=&lon=` | Forecast for a location, served from a 15-minute in-memory cache. Locations are rounded to ~1 km so nearby lookups share an entry. Sends `X-Cache: HIT` or `MISS`. |
+| `GET /api/forecast?lat=&lon=` | Forecast for a location, served from a 15-minute in-memory cache. Locations are rounded to ~1 km so nearby lookups share an entry, and simultaneous requests for an uncached location share one upstream fetch. Sends `X-Cache: HIT`, `MISS` or `COALESCED`. |
 | `GET /api/stats` | Cache counters since the server started: requests, hits, upstream calls, hit rate. |
 | `POST /api/profile` | Creates an anonymous profile and returns its sync code (e.g. `K7QM-3XRD`). |
 | `GET` / `PUT /api/favorites` | Reads or replaces the favorites for the sync code in the `x-sync-code` header. |
@@ -46,12 +46,12 @@ Favorites are **local-first**: the browser keeps a copy in `localStorage`, so th
 
 `npm run loadtest` replays 1,000 forecast requests against a freshly started server. They spread over 50 world cities, with the 10 most popular cities getting 60% of the traffic. It uses a fixed random seed and sends 10 requests at a time.
 
-| Run | Requests | Calls to Open-Meteo | Saved |
+| Version | Requests | Calls to Open-Meteo | Saved |
 |---|---|---|---|
-| 1 | 1,000 | 71 | 92.9% |
-| 2 | 1,000 | 73 | 92.7% |
+| TTL cache only | 1,000 | 71–73 | 92.8% |
+| TTL cache + request coalescing | 1,000 | 50 | 95.0% |
 
-More than 50 upstream calls are made because two simultaneous requests for an uncached city both miss. Coalescing in-flight requests would push the saving higher.
+The first version made more than 50 upstream calls for 50 cities. When two requests for an uncached city arrived together, both missed the cache and both called the API. The load test exposed this, so the cache now keeps a map of in-flight fetches and makes later requests await the one already running. Upstream calls dropped to 50, one per city, which is the minimum. The occasional throttled request from the burst of duplicate calls also stopped.
 
 ## Project Structure
 

@@ -7,9 +7,9 @@ export async function GET(request: Request) {
   }
 
   try {
-    const { data, hit } = await forecastCache.get(coords.lat, coords.lon)
+    const { data, status } = await forecastCache.get(coords.lat, coords.lon)
     return Response.json(data, {
-      headers: { 'X-Cache': hit ? 'HIT' : 'MISS', 'Cache-Control': 'public, max-age=300' },
+      headers: { 'X-Cache': status, 'Cache-Control': 'public, max-age=300' },
     })
   } catch {
     return Response.json({ error: 'Weather service unavailable' }, { status: 502 })

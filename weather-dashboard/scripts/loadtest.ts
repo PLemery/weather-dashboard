@@ -64,7 +64,7 @@ export function buildRequestPlan(count: number, seed: number): LoadCity[] {
   })
 }
 
-interface Stats { requests: number; hits: number; upstreamCalls: number }
+interface Stats { requests: number; hits: number; coalesced: number; upstreamCalls: number }
 
 async function main() {
   const baseUrl = process.env.BASE_URL ?? 'http://localhost:3000'
@@ -93,6 +93,8 @@ async function main() {
   const upstream = after.upstreamCalls - before.upstreamCalls
   const saved = requests - upstream
   console.log(`requests        ${requests}  (${failed} failed, ${Date.now() - started} ms, concurrency ${concurrency})`)
+  console.log(`cache hits      ${after.hits - before.hits}`)
+  console.log(`coalesced       ${after.coalesced - before.coalesced}  (shared an in-flight fetch)`)
   console.log(`upstream calls  ${upstream}`)
   console.log(`calls saved     ${saved}`)
   console.log(`saved           ${((saved / requests) * 100).toFixed(1)}%`)

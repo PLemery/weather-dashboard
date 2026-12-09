@@ -45,6 +45,12 @@ describe('GET /api/forecast', () => {
     expect(res.status).toBe(502)
     expect(await res.json()).toEqual({ error: 'Weather service unavailable' })
   })
+
+  it('marks simultaneous requests for an uncached location as COALESCED', async () => {
+    const [a, b] = await Promise.all([call('lat=13&lon=23'), call('lat=13&lon=23')])
+    expect([a.headers.get('X-Cache'), b.headers.get('X-Cache')]).toEqual(['MISS', 'COALESCED'])
+    expect(fetchForecast).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('GET /api/stats', () => {
