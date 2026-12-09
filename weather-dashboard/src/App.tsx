@@ -7,11 +7,11 @@ import { CurrentWeather } from './components/CurrentWeather'
 import { ForecastCard } from './components/ForecastCard'
 import { HourlyChart } from './components/HourlyChart'
 import { CityList } from './components/CityList'
+import { SyncPanel } from './components/SyncPanel'
 import { useWeather } from './hooks/useWeather'
+import { useFavorites } from './hooks/useFavorites'
 import { getUserLocation } from './utils/geolocation'
 import type { City } from './types/weather'
-
-const STORAGE_KEY = 'weather-dashboard-cities'
 
 // Sky colour for the "now" band, keyed off the WMO weather code. Solid colours
 // (not gradient classes) so the band can cross-fade when the weather changes.
@@ -35,36 +35,15 @@ function Module({ title, children }: { title: string; children: React.ReactNode 
 }
 
 function App() {
-  const [savedCities, setSavedCities] = useState<City[]>(() => {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') }
-    catch { return [] }
-  })
-  const [activeCity, setActiveCity] = useState<City | null>(() => {
-    try {
-      const cities: City[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-      return cities[0] ?? null
-    } catch { return null }
-  })
+  const favorites = useFavorites()
+  const { add: addFavorite, remove: removeFavorite } = favorites
+  const [activeCity, setActiveCity] = useState<City | null>(() => favorites.cities[0] ?? null)
   const [unit, setUnit] = useState<'C' | 'F'>('F')
   const { data, loading, error } = useWeather(activeCity)
 
   const handleCitySelect = useCallback((city: City) => {
-    setSavedCities((prev) => {
-      const existing = prev.find(
-        (c) => c.name === city.name && c.country === city.country && c.admin1 === city.admin1
-      )
-      if (existing) {
-        setActiveCity(existing)
-        return prev
-      }
-      setActiveCity(city)
-      return [...prev, city]
-    })
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCities))
-  }, [savedCities])
+    setActiveCity(addFavorite(city))
+  }, [addFavorite])
 
   useEffect(() => {
     getUserLocation()
@@ -84,7 +63,7 @@ function App() {
   }, [handleCitySelect])
 
   const removeCity = (id: string) => {
-    setSavedCities((prev) => prev.filter((c) => c.id !== id))
+    removeFavorite(id)
     if (activeCity?.id === id) setActiveCity(null)
   }
 
@@ -102,14 +81,21 @@ function App() {
               <SearchBar onCitySelect={handleCitySelect} />
             </div>
           </div>
-          <nav aria-label="Saved cities" className="pb-3">
+          <nav aria-label="Saved cities" className="pb-2">
             <CityList
-              cities={savedCities}
+              cities={favorites.cities}
               activeCity={activeCity}
               onCitySelect={setActiveCity}
               onRemoveCity={removeCity}
             />
           </nav>
+          <div className="pb-3">
+            <SyncPanel
+              syncCode={favorites.syncCode}
+              offline={favorites.offline}
+              onLinkCode={favorites.linkCode}
+            />
+          </div>
         </div>
       </header>
 
