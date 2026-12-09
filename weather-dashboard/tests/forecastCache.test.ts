@@ -50,6 +50,18 @@ describe('createForecastCache', () => {
     expect(cache.stats()).toEqual({ requests: 4, hits: 2, upstreamCalls: 2, hitRate: 0.5 })
   })
 
+  it('holds at most maxEntries locations, dropping the oldest first', async () => {
+    let clock = 0
+    const fetcher = vi.fn(async () => makeWeatherData())
+    const cache = createForecastCache({ fetcher, maxEntries: 2, now: () => clock++ })
+    await cache.get(1, 1)
+    await cache.get(2, 2)
+    await cache.get(3, 3)
+    expect(cache.size()).toBe(2)
+    expect((await cache.get(3, 3)).hit).toBe(true)
+    expect((await cache.get(1, 1)).hit).toBe(false)
+  })
+
   it('reports a hit rate of 0 before any request', () => {
     expect(setup().cache.stats().hitRate).toBe(0)
   })
