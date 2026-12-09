@@ -1,6 +1,6 @@
 # Weather Dashboard
 
-**Live demo: [weather-dashboard-r3uj.onrender.com](https://weather-dashboard-r3uj.onrender.com)**
+**Live demo: [weather-dashboard-web.onrender.com](https://weather-dashboard-web.onrender.com)**
 
 A full-stack weather dashboard built with Next.js and TypeScript. Search for any city, save favorites that sync across your devices, and get current conditions, a 7-day forecast, and an hourly temperature chart. A small Node.js backend caches forecasts so repeat lookups never hit the weather API.
 
