@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useEffect, useCallback } from 'react'
 import { WiDayCloudy } from 'react-icons/wi'
 import { SearchBar } from './components/SearchBar'
@@ -132,7 +134,7 @@ function App() {
                 <p className="text-2xl font-semibold">Loading weather for {activeCity?.name}…</p>
               ) : error ? (
                 <>
-                  <p className="text-2xl font-semibold">Couldn't load the forecast.</p>
+                  <p className="text-2xl font-semibold">Couldn&rsquo;t load the forecast.</p>
                   <p className="mt-1 text-white/80">{error} Check your connection or pick another city.</p>
                 </>
               ) : (
