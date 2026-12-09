@@ -4,7 +4,7 @@ dist/
 .env.local
 .DS_Store
 docs/
-weather-dashboard/tests/
 .claude/
 .gitnexus
 .playwright-mcp/
+.superpowers/

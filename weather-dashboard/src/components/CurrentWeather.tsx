@@ -69,7 +69,7 @@ export function CurrentWeather({ data, unit, onToggleUnit, city, today }: Curren
 
       {/* Today's details module, set on the sky */}
       <section className="rounded-xl bg-white text-ink shadow-pop">
-        <h3 className="px-5 pt-4 pb-1 text-lg font-bold">Today's Details</h3>
+        <h3 className="px-5 pt-4 pb-1 text-lg font-bold">Today&rsquo;s Details</h3>
         <dl className="px-5 pb-3 divide-y divide-line">
           <div className="flex items-center gap-3 py-3">
             <wi.WiHumidity className="text-accent shrink-0" size={26} aria-hidden="true" />
